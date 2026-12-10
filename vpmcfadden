@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VM Productions | Hospitality &amp; Hotel Photography — Northeast Florida</title>
+  <style>
+    :root {
+      --navy: #0f1e36;
+      --navy-light: #1a2f52;
+      --gold: #c69c53;
+      --gold-hover: #b38940;
+      --cream: #f8f7f4;
+      --white: #ffffff;
+      --text-dark: #1e242b;
+      --text-muted: #5a6573;
+      --border: #e2e6ec;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--text-dark); background-color: var(--white); line-height: 1.6; }
+    header { background: var(--navy); color: var(--white); padding: 18px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .logo { font-size: 1.35rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+    .logo span { color: var(--gold); }
+    nav a { color: var(--white); text-decoration: none; margin-left: 24px; font-size: 0.95rem; font-weight: 500; }
+    .btn-nav { background: var(--gold); color: var(--navy) !important; padding: 8px 18px; border-radius: 4px; font-weight: 700 !important; }
+    .promo-banner { background: var(--gold); color: var(--navy); text-align: center; padding: 10px 5%; font-size: 0.92rem; font-weight: 700; }
+    .hero { background: linear-gradient(rgba(15,30,54,0.80), rgba(15,30,54,0.88)), url('twilight-resort.jpg') center/cover no-repeat; color: var(--white); padding: 90px 5% 80px; text-align: center; }
+    .hero-eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: 2px; font-size: 0.85rem; font-weight: 700; margin-bottom: 14px; }
+    .hero h1 { font-size: 2.5rem; line-height: 1.2; max-width: 850px; margin: 0 auto 20px; font-weight: 700; }
+    .hero p { font-size: 1.1rem; max-width: 700px; margin: 0 auto 30px; color: #dce3ec; }
+    .hero-buttons { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+    .btn-primary { background: var(--gold); color: var(--navy); padding: 14px 28px; border-radius: 5px; text-decoration: none; font-weight: 700; }
+    .btn-secondary { border: 1.5px solid var(--white); color: var(--white); padding: 14px 28px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+    .trust-bar { background: var(--cream); padding: 24px 5%; border-bottom: 1px solid var(--border); text-align: center; font-size: 0.95rem; color: var(--text-muted); }
+    .trust-bar strong { color: var(--navy); }
+    section { padding: 70px 5%; }
+    .section-header { text-align: center; max-width: 720px; margin: 0 auto 45px; }
+    .section-header h2 { font-size: 2rem; color: var(--navy); margin-bottom: 12px; }
+    .section-header p { color: var(--text-muted); font-size: 1.05rem; }
+    .value-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; max-width: 1150px; margin: 0 auto; }
+    .value-card { background: var(--cream); padding: 26px; border-radius: 8px; border-top: 3px solid var(--gold); }
+    .value-card h3 { color: var(--navy); font-size: 1.15rem; margin-bottom: 8px; }
+    .value-card p { color: var(--text-muted); font-size: 0.95rem; }
+    .portfolio-section { background: var(--cream); }
+    .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 24px; max-width: 1150px; margin: 0 auto; }
+    .portfolio-item { background: var(--white); border-radius: 8px; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
+    .portfolio-img-box { height: 240px; background: #233858; overflow: hidden; }
+    .portfolio-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .portfolio-caption { padding: 18px; }
+    .portfolio-caption h4 { color: var(--navy); margin-bottom: 5px; font-size: 1.05rem; }
+    .portfolio-caption p { color: var(--text-muted); font-size: 0.9rem; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 26px; max-width: 1150px; margin: 0 auto; }
+    .price-card { border: 1px solid var(--border); border-radius: 10px; padding: 32px 26px; background: var(--white); display: flex; flex-direction: column; justify-content: space-between; position: relative; }
+    .price-card.featured { border: 2px solid var(--gold); box-shadow: 0 10px 30px rgba(15,30,54,0.1); }
+    .badge { position: absolute; top: -13px; right: 24px; background: var(--gold); color: var(--navy); font-size: 0.78rem; font-weight: 800; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; }
+    .price-card h3 { color: var(--navy); font-size: 1.25rem; margin-bottom: 8px; }
+    .price { font-size: 2.4rem; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+    .price-note { font-size: 0.85rem; color: #2c7a4b; font-weight: 700; margin-bottom: 16px; }
+    .stay-pill { background: var(--cream); border-left: 3px solid var(--navy); padding: 10px 12px; font-size: 0.88rem; color: var(--navy); font-weight: 600; margin-bottom: 18px; }
+    .price-card ul { list-style: none; margin-bottom: 24px; }
+    .price-card ul li { padding: 7px 0; border-bottom: 1px solid #f0f2f5; font-size: 0.94rem; }
+    .price-card ul li::before { content: "✓ "; color: var(--gold); font-weight: 800; }
+    .btn-card { display: block; text-align: center; padding: 13px; border-radius: 5px; text-decoration: none; font-weight: 700; background: var(--navy); color: var(--white); }
+    .price-card.featured .btn-card { background: var(--gold); color: var(--navy); }
+    .about-box { max-width: 1000px; margin: 0 auto; background: var(--navy); color: var(--white); border-radius: 10px; padding: 42px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; }
+    .about-box h2 { font-size: 1.8rem; margin-bottom: 12px; color: var(--gold); }
+    .about-box p { color: #dce3ec; margin-bottom: 14px; font-size: 0.96rem; }
+    .services-list { background: var(--navy-light); padding: 24px; border-radius: 8px; }
+    .services-list h4 { color: var(--gold); margin-bottom: 10px; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; }
+    .services-list ul { list-style: none; }
+    .services-list li { padding: 6px 0; font-size: 0.94rem; color: var(--white); }
+    .services-list li::before { content: "• "; color: var(--gold); font-weight: bold; }
+    .contact-section { background: var(--cream); }
+    .contact-container { max-width: 660px; margin: 0 auto; background: var(--white); padding: 36px; border-radius: 10px; box-shadow: 0 4px 18px rgba(0,0,0,0.05); }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-weight: 600; margin-bottom: 6px; color: var(--navy); font-size: 0.92rem; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 5px; font-size: 0.96rem; font-family: inherit; }
+    .btn-submit { width: 100%; background: var(--gold); color: var(--navy); border: none; padding: 15px; font-size: 1.05rem; font-weight: 700; border-radius: 5px; cursor: pointer; }
+    .direct-contact { text-align: center; margin-top: 22px; font-size: 0.95rem; color: var(--text-muted); }
+    .direct-contact a { color: var(--navy); font-weight: 700; text-decoration: none; }
+    footer { background: var(--navy); color: #a9b6c7; text-align: center; padding: 26px 5%; font-size: 0.86rem; }
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 1.9rem; }
+      .about-box { grid-template-columns: 1fr; padding: 28px 22px; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="promo-banner">
+    LIMITED HOLIDAY WINDOW: Capture your property decked out for the holidays — Delivered in 4 Days | 10% Below Industry Standard
+  </div>
+
+  <header>
+    <div class="logo">VM <span>Productions</span></div>
+    <nav>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#packages">Packages</a>
+      <a href="#about">About</a>
+      <a href="#book" class="btn-nav">Reserve Dates</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-eyebrow">Hospitality &amp; Hotel Photography | Northeast Florida</div>
+    <h1>Showcase Your Property at Its Holiday &amp; Architectural Best</h1>
+    <p>Commercially driven, OTA-compliant photography for hotels, inns, and resorts across Jacksonville, St. Augustine, and Amelia Island—delivered in <strong>4 days</strong> at <strong>10% below standard agency rates</strong>.</p>
+    <div class="hero-buttons">
+      <a href="#packages" class="btn-primary">View Holiday &amp; Property Packages</a>
+      <a href="#book" class="btn-secondary">Check December Availability</a>
+    </div>
+  </section>
+
+  <div class="trust-bar">
+    <p>Led by <strong>Vicky McFadden</strong> • Award-Winning Photography Experience • Previous Commercial Work Sold to <strong>Google</strong> &amp; <strong>Aero Rent A Car</strong></p>
+  </div>
+
+  <section>
+    <div class="section-header">
+      <h2>Why Properties Choose VM Productions</h2>
+      <p>Built specifically for General Managers and Directors of Sales who need fast, conversion-ready visuals without disrupting daily hotel operations.</p>
+    </div>
+    <div class="value-grid">
+      <div class="value-card">
+        <h3>4-Day Fast Turnaround</h3>
+        <p>Receive your fully retouched, high-resolution gallery within 4 days—ready to launch immediately for holiday bookings, New Year's promos, and next year's Q4 campaigns.</p>
+      </div>
+      <div class="value-card">
+        <h3>10% Below Industry Standard</h3>
+        <p>Transparent, flat-rate packages starting at $395—giving independent inns and branded hotels agency-grade imagery without agency overhead.</p>
+      </div>
+      <div class="value-card">
+        <h3>Zero-Disruption On-Site Stay</h3>
+        <p>By staying on-site as a hosted guest, we capture quiet early-morning lobbies, glowing evening holiday decor, and blue-hour twilight exteriors seamlessly.</p>
+      </div>
+      <div class="value-card">
+        <h3>OTA &amp; Direct Web Ready</h3>
+        <p>Every image is delivered in dual formats (300 DPI print + fast-loading sRGB web) with straightened vertical lines and balanced lighting for Expedia, Booking.com, and direct sites.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio" class="portfolio-section">
+    <div class="section-header">
+      <h2>Featured Hospitality Work</h2>
+      <p>Architectural interiors, grand lobbies, signature guest suites, and inviting twilight resort exteriors.</p>
+    </div>
+    <div class="portfolio-grid">
+      <div class="portfolio-item">
+        <div class="portfolio-img-box">
+          <img src="grand-lobby.jpg" alt="Grand Hotel Lobby &amp; Lounge" />
+        </div>
+        <div class="portfolio-caption">
+          <h4>Grand Lobby &amp; Lounge</h4>
+          <p>Warm architectural lighting, chandelier detail, and inviting guest gathering spaces.</p>
+        </div>
+      </div>
+
+      <div class="portfolio-item">
+        <div class="portfolio-img-box">
+          <img src="historic-lounge.jpg" alt="Historic Reception &amp; Sitting Room" />
+        </div>
+        <div class="portfolio-caption">
+          <h4>Reception &amp; Sitting Lounge</h4>
+          <p>Symmetrical framing and balanced daylight through grand arched windows.</p>
+        </div>
+      </div>
+
+      <div class="portfolio-item">
+        <div class="portfolio-img-box">
+          <img src="twilight-resort.jpg" alt="Oceanfront Twilight Resort &amp; Pool Deck" />
+        </div>
+        <div class="portfolio-caption">
+          <h4>Oceanfront Twilight Resort</h4>
+          <p>Blue-hour exterior &amp; recreation deck lighting designed to maximize OTA click-through rates.</p>
+        </div>
+      </div>
+
+      <div class="portfolio-item">
+        <div class="portfolio-img-box">
+          <img src="twilight-pool-spa.jpg" alt="Twilight Pool &amp; Spa Exterior" />
+        </div>
+        <div class="portfolio-caption">
+          <h4>Pool &amp; Courtyard Ambiance</h4>
+          <p>Rich evening contrast highlighting heated pool &amp; spa amenities for weekend and seasonal travelers.</p>
+        </div>
+      </div>
+
+      <div class="portfolio-item">
+        <div class="portfolio-img-box">
+          <img src="double-queen.jpg" alt="Double Queen Guest Suite" />
+        </div>
+        <div class="portfolio-caption">
+          <h4>Double Queen Guest Suites</h4>
+          <p>True-to-life natural window light paired with warm interior bedside staging and crisp linens.</p>
+        </div>
+      </div>
+
+      <div class="portfolio-item">
+        <div class="portfolio-img-box">
+          <img src="king-room.jpg" alt="King Guest Room" />
+        </div>
+        <div class="portfolio-caption">
+          <h4>King Guest Rooms</h4>
+          <p>Clean vertical lines, welcoming seating areas, and bright coastal daylight.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="packages">
+    <div class="section-header">
+      <h2>Hospitality &amp; Holiday Photography Packages</h2>
+      <p>All packages are priced <strong>10% below industry standard</strong>, include full commercial usage rights, and deliver within <strong>4 days</strong>.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div>
+          <h3>Introductory Property &amp; Holiday Spotlight</h3>
+          <div class="price">$395</div>
+          <div class="price-note">10% Below Industry Standard • 4-Day Delivery</div>
+          <div class="stay-pill">Includes: 1-Night Hosted On-Site Stay + Covered On-Property Expenses</div>
+          <ul>
+            <li>8–10 high-resolution retouched images</li>
+            <li>Signature guest room &amp; bathroom coverage</li>
+            <li>Festive holiday lobby &amp; decor focal points</li>
+            <li>Primary exterior or twilight hero angle</li>
+            <li>Perpetual web, OTA &amp; print commercial license</li>
+          </ul>
+        </div>
+        <a href="#book" class="btn-card">Book Tier 1 ($395)</a>
+      </div>
+      <div class="price-card">
+        <div>
+          <h3>Amenity, Suite &amp; Seasonal Showcase</h3>
+          <div class="price">$795</div>
+          <div class="price-note">10% Below Industry Standard • 4-Day Delivery</div>
+          <div class="stay-pill">Includes: 1-Night Hosted On-Site Stay + Covered On-Property Expenses</div>
+          <ul>
+            <li>15–18 high-resolution retouched images</li>
+            <li>2 distinct guest room / suite layouts</li>
+            <li>Full holiday lobby &amp; reception coverage</li>
+            <li>Pool deck, fitness center, or dining space</li>
+            <li>Perpetual web, OTA &amp; print commercial license</li>
+          </ul>
+        </div>
+        <a href="#book" class="btn-card">Book Tier 2 ($795)</a>
+      </div>
+      <div class="price-card featured">
+        <div class="badge">Most Popular</div>
+        <div>
+          <h3>Essential Full-Property &amp; Holiday Refresh</h3>
+          <div class="price">$1,200</div>
+          <div class="price-note">10% Below Industry Standard • 4-Day Delivery</div>
+          <div class="stay-pill">Includes: 2-Night Hosted On-Site Stay + Covered On-Property Expenses</div>
+          <ul>
+            <li>20–25 high-resolution retouched images</li>
+            <li>Multiple guest rooms, suites &amp; bathrooms</li>
+            <li>Complete holiday lobby, tree &amp; interior decor</li>
+            <li>Pools, fitness, dining &amp; recreational facilities</li>
+            <li>Multiple blue-hour twilight exterior hero shots</li>
+            <li>Perpetual web, OTA &amp; print commercial license</li>
+          </ul>
+        </div>
+        <a href="#book" class="btn-card">Book Full Refresh ($1,200)</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="about-box">
+      <div>
+        <h2>About VM Productions</h2>
+        <p>Founded by <strong>Vicky McFadden</strong>, VM Productions provides commercial property photography tailored for hotels, inns, resorts, and hospitality businesses throughout Northeast Florida.</p>
+        <p>Backed by award-winning photography experience and past commercial work sold to <strong>Google</strong> and <strong>Aero Rent A Car</strong>, every shoot combines strong architectural composition, natural and twilight lighting mastery, and crisp editorial retouching—plus a complimentary Housekeeping &amp; Holiday Prep Checklist so your team is ready on check-in.</p>
+      </div>
+      <div class="services-list">
+        <h4>Core Hospitality Services</h4>
+        <ul>
+          <li>Guest room and bathroom photography</li>
+          <li>Lobby, reception &amp; seasonal holiday decor</li>
+          <li>Pools and recreational facilities</li>
+          <li>Fitness centers and guest amenities</li>
+          <li>Daylight &amp; blue-hour twilight exteriors</li>
+          <li>Dual-format digital images for OTAs &amp; print</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" class="contact-section">
+    <div class="section-header">
+      <h2>Reserve Your Holiday &amp; Property Shoot</h2>
+      <p>Mid-week dates (Sunday–Wednesday) available now across Jacksonville, St. Augustine, Amelia Island, and surrounding coastal areas.</p>
+    </div>
+    <div class="contact-container">
+      <form action="mailto:mcfadden.vicky@yahoo.com" method="post" enctype="text/plain">
+        <div class="form-group">
+          <label for="name">Your Name &amp; Title (GM / DOSM / Owner)</label>
+          <input type="text" id="name" name="name" placeholder="e.g., Sarah Jenkins, General Manager" required />
+        </div>
+        <div class="form-group">
+          <label for="hotel">Hotel / Property Name &amp; City</label>
+          <input type="text" id="hotel" name="hotel" placeholder="e.g., Oceanfront Inn, St. Augustine" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Work Email</label>
+          <input type="email" id="email" name="email" placeholder="sarah@hotelname.com" required />
+        </div>
+        <div class="form-group">
+          <label for="package">Preferred Package</label>
+          <select id="package" name="package">
+            <option value="Tier 3 - $1,200 (2-Night Hosted Stay)">Tier 3: Essential Full-Property &amp; Holiday Refresh — $1,200 (2-Night Hosted Stay)</option>
+            <option value="Tier 2 - $795 (1-Night Hosted Stay)">Tier 2: Amenity, Suite &amp; Seasonal Showcase — $795 (1-Night Hosted Stay)</option>
+            <option value="Tier 1 - $395 (1-Night Hosted Stay)">Tier 1: Introductory Property &amp; Holiday Spotlight — $395 (1-Night Hosted Stay)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="notes">Preferred Dates &amp; Property Notes</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="Let us know your preferred check-in dates or specific holiday areas you'd like featured..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Request Shoot Dates &amp; Media Kit</button>
+      </form>
+      <div class="direct-contact">
+        Prefer to call or email directly? Reach <strong>Vicky McFadden</strong> at<br />
+        <a href="tel:2064225164">206-422-5164</a> &nbsp;|&nbsp; <a href="mailto:mcfadden.vicky@yahoo.com">mcfadden.vicky@yahoo.com</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 VM Productions | Vicky McFadden — Hospitality &amp; Hotel Photography | Northeast Florida. All Rights Reserved.
+  </footer>
+
+</body>
+</html>
